@@ -1,3 +1,4 @@
+import os
 
 import numpy as np
 from tensorflow.keras.models import load_model
@@ -5,7 +6,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-from dataset import get_data_generators
+from data import get_data_generators, PROJECT_ROOT
 
 FOLDER_PATH = os.path.join(PROJECT_ROOT, "Data", "FER-2013")
 
