@@ -1,0 +1,177 @@
+Index: .idea/FacialEmotionalClassification.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<module type=\"PYTHON_MODULE\" version=\"4\">\r\n  <component name=\"NewModuleRootManager\">\r\n    <content url=\"file://$MODULE_DIR$\">\r\n      <excludeFolder url=\"file://$MODULE_DIR$/.venv\" />\r\n    </content>\r\n    <orderEntry type=\"jdk\" jdkName=\"Python 3.10 (Project_1_11)\" jdkType=\"Python SDK\" />\r\n    <orderEntry type=\"sourceFolder\" forTests=\"false\" />\r\n  </component>\r\n</module>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/FacialEmotionalClassification.iml b/.idea/FacialEmotionalClassification.iml
+--- a/.idea/FacialEmotionalClassification.iml	(revision c406d57f4ba0e52673c541f65fa2c16364c7be1e)
++++ b/.idea/FacialEmotionalClassification.iml	(date 1765737312990)
+@@ -4,7 +4,7 @@
+     <content url="file://$MODULE_DIR$">
+       <excludeFolder url="file://$MODULE_DIR$/.venv" />
+     </content>
+-    <orderEntry type="jdk" jdkName="Python 3.10 (Project_1_11)" jdkType="Python SDK" />
++    <orderEntry type="jdk" jdkName="Python 3.13 (Project_1_11)" jdkType="Python SDK" />
+     <orderEntry type="sourceFolder" forTests="false" />
+   </component>
+ </module>
+\ No newline at end of file
+Index: Code/model.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/Code/model.py b/Code/model.py
+new file mode 100644
+--- /dev/null	(date 1765737243250)
++++ b/Code/model.py	(date 1765737243250)
+@@ -0,0 +1,49 @@
++from tensorflow.keras.models import Sequential
++from tensorflow.keras.layers import (
++    Dense, Dropout, Flatten,
++    Conv2D, BatchNormalization, Activation, MaxPooling2D
++)
++
++def build_model(no_of_classes=7):
++    model = Sequential([
++
++        Conv2D(64, (3,3), padding='same', input_shape=(48,48,1)),
++        BatchNormalization(),
++        Activation('relu'),
++        MaxPooling2D(pool_size=(2,2)),
++        Dropout(0.25),
++
++        Conv2D(128, (5,5), padding='same'),
++        BatchNormalization(),
++        Activation('relu'),
++        MaxPooling2D(pool_size=(2,2)),
++        Dropout(0.25),
++
++        Conv2D(512, (3,3), padding='same'),
++        BatchNormalization(),
++        Activation('relu'),
++        MaxPooling2D(pool_size=(2,2)),
++        Dropout(0.25),
++
++        Conv2D(512, (3,3), padding='same'),
++        BatchNormalization(),
++        Activation('relu'),
++        MaxPooling2D(pool_size=(2,2)),
++        Dropout(0.25),
++
++        Flatten(),
++
++        Dense(256),
++        BatchNormalization(),
++        Activation('relu'),
++        Dropout(0.25),
++
++        Dense(512),
++        BatchNormalization(),
++        Activation('relu'),
++        Dropout(0.25),
++
++        Dense(no_of_classes, activation='softmax')
++    ])
++
++    return model
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"97d9b8b9-8d72-45d8-8ab0-1fb5b46e4743\" name=\"Changes\" comment=\"\" />\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"ProjectColorInfo\"><![CDATA[{\r\n  \"associatedIndex\": 3\r\n}]]></component>\r\n  <component name=\"ProjectId\" id=\"36kxiAyQNDqQ9HQOt4PlkeXMHOo\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"vue.rearranger.settings.migration\": \"true\"\r\n  }\r\n}]]></component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-9c94529fcfe0-JavaScript-PY-252.26199.168\" />\r\n        <option value=\"bundled-python-sdk-b3d66beaba9a-c6efb3732140-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.26199.168\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"97d9b8b9-8d72-45d8-8ab0-1fb5b46e4743\" name=\"Changes\" comment=\"\" />\r\n      <created>1765564494453</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1765564494453</updated>\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision c406d57f4ba0e52673c541f65fa2c16364c7be1e)
++++ b/.idea/workspace.xml	(date 1765737637347)
+@@ -1,15 +1,45 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
++  <component name="AutoImportSettings">
++    <option name="autoReloadType" value="SELECTIVE" />
++  </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="97d9b8b9-8d72-45d8-8ab0-1fb5b46e4743" name="Changes" comment="" />
++    <list default="true" id="97d9b8b9-8d72-45d8-8ab0-1fb5b46e4743" name="Changes" comment="">
++      <change afterPath="$PROJECT_DIR$/Code/model.py" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/FacialEmotionalClassification.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/FacialEmotionalClassification.iml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++    </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+     <option name="LAST_RESOLUTION" value="IGNORE" />
+   </component>
+-  <component name="ProjectColorInfo"><![CDATA[{
+-  "associatedIndex": 3
++  <component name="FileTemplateManagerImpl">
++    <option name="RECENT_TEMPLATES">
++      <list>
++        <option value="Python Script" />
++      </list>
++    </option>
++  </component>
++  <component name="Git.Settings">
++    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
++  </component>
++  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
++  "lastFilter": {
++    "state": "OPEN",
++    "assignee": "SaraSobhi"
++  }
+ }]]></component>
++  <component name="GithubPullRequestsUISettings"><![CDATA[{
++  "selectedUrlAndAccountId": {
++    "url": "https://github.com/MennaAkram/Project_1_11.git",
++    "accountId": "9034b2a8-c889-4631-aec5-c9431a51035b"
++  }
++}]]></component>
++  <component name="ProjectColorInfo">{
++  &quot;associatedIndex&quot;: 3
++}</component>
+   <component name="ProjectId" id="36kxiAyQNDqQ9HQOt4PlkeXMHOo" />
+   <component name="ProjectViewState">
+     <option name="hideEmptyMiddlePackages" value="true" />
+@@ -18,14 +48,15 @@
+   <component name="PropertiesComponent"><![CDATA[{
+   "keyToString": {
+     "RunOnceActivity.ShowReadmeOnStart": "true",
++    "RunOnceActivity.git.unshallow": "true",
++    "git-widget-placeholder": "master",
+     "vue.rearranger.settings.migration": "true"
+   }
+ }]]></component>
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+-        <option value="bundled-js-predefined-d6986cc7102b-9c94529fcfe0-JavaScript-PY-252.26199.168" />
+-        <option value="bundled-python-sdk-b3d66beaba9a-c6efb3732140-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.26199.168" />
++        <option value="bundled-python-sdk-164cda30dcd9-0af03a5fa574-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.26830.99" />
+       </set>
+     </attachedChunks>
+   </component>
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ProjectRootManager\" version=\"2\" project-jdk-name=\"Python 3.13 (FacialEmotionalClassification)\" project-jdk-type=\"Python SDK\" />\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	(revision c406d57f4ba0e52673c541f65fa2c16364c7be1e)
++++ b/.idea/misc.xml	(date 1765737313005)
+@@ -1,4 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.13 (FacialEmotionalClassification)" project-jdk-type="Python SDK" />
++  <component name="Black">
++    <option name="sdkName" value="Python 3.14 (PythonProject1)" />
++  </component>
++  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.13 (Project_1_11)" project-jdk-type="Python SDK" />
+ </project>
+\ No newline at end of file
