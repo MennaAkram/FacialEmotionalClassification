@@ -9,7 +9,7 @@ def get_data_generators():
     datagen_test  = ImageDataGenerator(rescale=1./255)
 
     train_set = datagen_train.flow_from_directory(
-        'FER-2013/train',
+        'Data/FER-2013/train',
         target_size=(PICTURE_SIZE, PICTURE_SIZE),
         color_mode="grayscale",
         batch_size=BATCH_SIZE,
@@ -18,7 +18,7 @@ def get_data_generators():
     )
 
     test_set = datagen_test.flow_from_directory(
-        'FER-2013/test',
+        'Data/FER-2013/test',
         target_size=(PICTURE_SIZE, PICTURE_SIZE),
         color_mode="grayscale",
         batch_size=BATCH_SIZE,
